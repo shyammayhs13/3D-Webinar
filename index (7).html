@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Website Audit - Get Started Today</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --primary-light: #818cf8;
+            --accent: #ec4899;
+            --accent-light: #f472b6;
+            --success: #10b981;
+            --error: #ef4444;
+            --dark: #1f2937;
+            --dark-light: #374151;
+            --gray: #6b7280;
+            --gray-light: #d1d5db;
+            --gray-lighter: #f3f4f6;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            color: var(--dark);
+            background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+            overflow-x: hidden;
+        }
+
+        /* ========== HEADER & NAVIGATION ========== */
+        header {
+            background: var(--white);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            animation: slideDown 0.6s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        nav {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .cta-button {
+            background: var(--primary);
+            color: var(--white);
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            font-size: 0.95rem;
+        }
+
+        .cta-button:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(99, 102, 241, 0.3);
+        }
+
+        /* ========== HERO SECTION ========== */
+        .hero {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+            font-weight: 800;
+        }
+
+        .hero-content h1 .highlight {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--gray);
+            margin-bottom: 2rem;
+        }
+
+        .hero-features {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .feature-item {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+
+        .feature-icon {
+            width: 24px;
+            height: 24px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: bold;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .feature-item p {
+            margin: 0;
+            font-size: 1rem;
+        }
+
+        .hero-image {
+            position: relative;
+            height: 500px;
+            background: linear-gradient(135deg, #e0e7ff 0%, #f0f9ff 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(99, 102, 241, 0.15);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* ========== FORM SECTION ========== */
+        .form-section {
+            max-width: 1400px;
+            margin: 4rem auto;
+            padding: 4rem 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            background: var(--white);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+
+        .form-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+            font-weight: 700;
+        }
+
+        .form-content h2 .gradient {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .form-description {
+            font-size: 1rem;
+            color: var(--gray);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .form-box {
+            background: var(--gray-lighter);
+            padding: 3rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .form-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            color: var(--dark);
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 0.95rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid var(--gray-light);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+            background: var(--white);
+        }
+
+        .form-group input::placeholder {
+            color: #9ca3af;
+        }
+
+        .form-button {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--white);
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .form-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(99, 102, 241, 0.3);
+        }
+
+        .form-button:active {
+            transform: translateY(0);
+        }
+
+        .form-button.loading {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .message {
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-weight: 600;
+            display: none;
+        }
+
+        .message.success {
+            background: #d1fae5;
+            color: #065f46;
+            display: block;
+        }
+
+        .message.error {
+            background: #fee2e2;
+            color: #7f1d1d;
+            display: block;
+        }
+
+        /* ========== BENEFITS SECTION ========== */
+        .benefits {
+            max-width: 1400px;
+            margin: 4rem auto;
+            padding: 4rem 2rem;
+            animation: fadeInUp 0.8s ease 0.6s both;
+        }
+
+        .benefits h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+            font-weight: 700;
+        }
+
+        .benefits-subtitle {
+            text-align: center;
+            color: var(--gray);
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .benefit-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border-top: 4px solid var(--primary);
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+        }
+
+        .benefit-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+            font-weight: 700;
+        }
+
+        .benefit-card p {
+            color: var(--gray);
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        /* ========== PRICING SECTION ========== */
+        .pricing {
+            max-width: 1400px;
+            margin: 4rem auto;
+            padding: 4rem 2rem;
+            animation: fadeInUp 0.8s ease 0.8s both;
+        }
+
+        .pricing h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--dark);
+            font-weight: 700;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .pricing-card {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            position: relative;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .pricing-card.featured {
+            border-color: var(--primary);
+            transform: scale(1.05);
+            box-shadow: 0 20px 40px rgba(99, 102, 241, 0.2);
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+        }
+
+        .pricing-card.featured:hover {
+            transform: scale(1.05) translateY(-8px);
+        }
+
+        .pricing-badge {
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            background: var(--accent);
+            color: var(--white);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .pricing-card h3 {
+            font-size: 1.5rem;
+            margin: 1rem 0;
+            color: var(--dark);
+            font-weight: 700;
+        }
+
+        .pricing-amount {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin: 1rem 0;
+        }
+
+        .pricing-amount .currency {
+            font-size: 1.5rem;
+        }
+
+        .pricing-amount .period {
+            font-size: 1rem;
+            color: var(--gray);
+            font-weight: 500;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin: 2rem 0;
+        }
+
+        .pricing-features li {
+            padding: 0.75rem 0;
+            color: var(--gray);
+            border-bottom: 1px solid var(--gray-light);
+            display: flex;
+            gap: 0.75rem;
+            font-size: 0.95rem;
+        }
+
+        .pricing-features li:before {
+            content: '✓';
+            color: var(--success);
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .pricing-button {
+            width: 100%;
+            padding: 1rem;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 2rem;
+        }
+
+        .pricing-button:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .pricing-card.featured .pricing-button {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+        }
+
+        /* ========== CTA SECTION ========== */
+        .cta-section {
+            max-width: 1400px;
+            margin: 4rem auto;
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 20px;
+            text-align: center;
+            color: var(--white);
+            animation: fadeInUp 0.8s ease 1s both;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .cta-section p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .cta-section .cta-button {
+            background: var(--white);
+            color: var(--primary);
+            padding: 1rem 2.5rem;
+            font-size: 1rem;
+        }
+
+        .cta-section .cta-button:hover {
+            background: var(--gray-lighter);
+        }
+
+        /* ========== TESTIMONIALS SECTION ========== */
+        .testimonials {
+            max-width: 1400px;
+            margin: 4rem auto;
+            padding: 4rem 2rem;
+            animation: fadeInUp 0.8s ease 1.2s both;
+        }
+
+        .testimonials h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--dark);
+            font-weight: 700;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .testimonial-card:hover {
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+            transform: translateY(-4px);
+        }
+
+        .testimonial-stars {
+            color: #fbbf24;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .testimonial-text {
+            color: var(--gray);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 0.25rem;
+        }
+
+        .testimonial-role {
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            background: var(--dark);
+            color: var(--white);
+            padding: 3rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid #444;
+            padding-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            font-weight: 700;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-section a {
+            color: #d1d5db;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .footer-section a:hover {
+            color: var(--primary-light);
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #9ca3af;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            nav {
+                gap: 1rem;
+                font-size: 0.85rem;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                padding: 2rem 1rem;
+                gap: 2rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero-image {
+                height: 300px;
+            }
+
+            .form-section {
+                grid-template-columns: 1fr;
+                padding: 2rem;
+                margin: 2rem auto;
+            }
+
+            .form-content h2 {
+                font-size: 1.8rem;
+            }
+
+            .form-box {
+                padding: 2rem;
+            }
+
+            .benefits h2,
+            .pricing h2,
+            .testimonials h2,
+            .cta-section h2 {
+                font-size: 1.8rem;
+            }
+
+            .benefits-grid,
+            .pricing-grid,
+            .testimonials-grid {
+                gap: 1.5rem;
+            }
+
+            .pricing-card.featured {
+                transform: scale(1);
+            }
+
+            .pricing-card.featured:hover {
+                transform: translateY(-8px);
+            }
+
+            .cta-section {
+                padding: 2rem;
+            }
+
+            .cta-section h2 {
+                font-size: 1.8rem;
+            }
+
+            .cta-section p {
+                font-size: 1rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            header .header-content {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 0.75rem 1rem;
+            }
+
+            nav {
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-content h1 {
+                font-size: 1.8rem;
+            }
+
+            .form-content h2 {
+                font-size: 1.5rem;
+            }
+
+            .benefits h2,
+            .pricing h2,
+            .testimonials h2,
+            .cta-section h2 {
+                font-size: 1.5rem;
+            }
+
+            .cta-section p {
+                font-size: 0.95rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER & NAVIGATION -->
+    <header>
+        <div class="header-content">
+            <div class="logo">AuditPro</div>
+            <nav>
+                <a href="#home">Home</a>
+                <a href="#features">Features</a>
+                <a href="#pricing">Pricing</a>
+                <a href="#contact">Contact</a>
+                <button class="cta-button" onclick="document.querySelector('.form-box').scrollIntoView({behavior: 'smooth'})">Get Started</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Get Your Website <span class="highlight">Audited for Just ₹1</span></h1>
+            <p>Discover critical issues affecting your website's performance, SEO, and user experience. Our comprehensive audit covers everything from technical SEO to conversion optimization.</p>
+            <div class="hero-features">
+                <div class="feature-item">
+                    <div class="feature-icon">✓</div>
+                    <p><strong>Technical SEO Analysis:</strong> Crawl errors, sitemap, robots.txt, and more</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">✓</div>
+                    <p><strong>Performance Metrics:</strong> Page speed, Core Web Vitals, and optimization</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">✓</div>
+                    <p><strong>User Experience:</strong> Mobile usability, accessibility, and design best practices</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">✓</div>
+                    <p><strong>Conversion Optimization:</strong> Form analysis, CTAs, and funnel recommendations</p>
+                </div>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div style="width: 100%; height: 100%; background: linear-gradient(135deg, #4f46e5 0%, #ec4899 100%); display: flex; align-items: center; justify-content: center; color: white; font-size: 3rem;">📊</div>
+        </div>
+    </section>
+
+    <!-- FORM SECTION -->
+    <section class="form-section" id="contact">
+        <div class="form-content">
+            <h2>Get Your Free <span class="gradient">Website Audit</span></h2>
+            <p class="form-description">No credit card required. No strings attached. Just fill in your details and we'll analyze your website within 24 hours. You'll receive a detailed report highlighting opportunities for improvement and actionable recommendations.</p>
+            <div style="margin-top: 2rem;">
+                <h3 style="color: var(--dark); font-weight: 700; margin-bottom: 1rem;">What You'll Get:</h3>
+                <ul style="list-style: none; gap: 0.75rem;">
+                    <li style="display: flex; gap: 0.75rem; margin-bottom: 1rem;"><span style="color: var(--success); font-weight: bold;">✓</span> <span>Detailed performance report</span></li>
+                    <li style="display: flex; gap: 0.75rem; margin-bottom: 1rem;"><span style="color: var(--success); font-weight: bold;">✓</span> <span>SEO recommendations</span></li>
+                    <li style="display: flex; gap: 0.75rem; margin-bottom: 1rem;"><span style="color: var(--success); font-weight: bold;">✓</span> <span>Conversion insights</span></li>
+                    <li style="display: flex; gap: 0.75rem; margin-bottom: 1rem;"><span style="color: var(--success); font-weight: bold;">✓</span> <span>Action plan</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="form-box">
+            <div class="form-title">Free Audit for ₹1</div>
+            <div class="message" id="successMessage">✓ Thank you! Your audit request has been submitted successfully.</div>
+            <div class="message" id="errorMessage">✗ Something went wrong. Please try again.</div>
+
+            <form id="auditForm">
+                <div class="form-group">
+                    <label for="name">Your Name *</label>
+                    <input type="text" id="name" name="name" placeholder="John Doe" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="email" placeholder="john@example.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number *</label>
+                    <input type="tel" id="phone" name="phone" placeholder="+91 9876543210" required>
+                </div>
+
+                <button type="submit" class="form-button" id="submitBtn">Get Free Audit</button>
+            </form>
+
+            <p style="text-align: center; font-size: 0.8rem; color: var(--gray); margin-top: 1rem;">Your data is secure and will not be shared.</p>
+        </div>
+    </section>
+
+    <!-- BENEFITS SECTION -->
+    <section class="benefits" id="features">
+        <h2>Why Choose Our Audit?</h2>
+        <p class="benefits-subtitle">Comprehensive analysis that actually helps your business grow</p>
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <h3>🚀 Quick Results</h3>
+                <p>Get your comprehensive audit report within 24 hours. No waiting weeks for results. Our automated and manual analysis provides fast insights.</p>
+            </div>
+            <div class="benefit-card">
+                <h3>📊 Detailed Analysis</h3>
+                <p>Not just a surface-level scan. We dig deep into technical metrics, performance data, and user experience factors that impact your bottom line.</p>
+            </div>
+            <div class="benefit-card">
+                <h3>💡 Actionable Insights</h3>
+                <p>Every finding comes with recommendations. We don't just identify problems—we show you exactly how to fix them with step-by-step guidance.</p>
+            </div>
+            <div class="benefit-card">
+                <h3>🎯 ROI Focused</h3>
+                <p>We analyze impact on conversions and revenue. Our recommendations are prioritized by potential business impact, not technical complexity.</p>
+            </div>
+            <div class="benefit-card">
+                <h3>🔒 Security Check</h3>
+                <p>Identify security vulnerabilities and compliance issues. Protect your users and your business from potential threats and regulations.</p>
+            </div>
+            <div class="benefit-card">
+                <h3>👥 Expert Support</h3>
+                <p>Have questions about your report? Our team of web experts is available to explain findings and help you prioritize improvements.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICING SECTION -->
+    <section class="pricing" id="pricing">
+        <h2>Simple, Transparent Pricing</h2>
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <h3>Free Audit</h3>
+                <div class="pricing-amount"><span class="currency">₹</span>1<span class="period">/once</span></div>
+                <ul class="pricing-features">
+                    <li>Technical SEO analysis</li>
+                    <li>Performance report</li>
+                    <li>Mobile usability check</li>
+                    <li>Basic recommendations</li>
+                    <li>24-hour turnaround</li>
+                </ul>
+                <button class="pricing-button" onclick="document.querySelector('.form-box').scrollIntoView({behavior: 'smooth'})">Get Started</button>
+            </div>
+
+            <div class="pricing-card featured">
+                <div class="pricing-badge">Most Popular</div>
+                <h3>Professional Plan</h3>
+                <div class="pricing-amount"><span class="currency">₹</span>4,999<span class="period">/month</span></div>
+                <ul class="pricing-features">
+                    <li>Everything in Free Audit</li>
+                    <li>Weekly monitoring</li>
+                    <li>Competitor analysis</li>
+                    <li>Conversion optimization</li>
+                    <li>Priority support</li>
+                    <li>Monthly strategy calls</li>
+                </ul>
+                <button class="pricing-button" onclick="window.location.href='https://payments.cashfree.com/forms/getaudit'">Upgrade Now</button>
+            </div>
+
+            <div class="pricing-card">
+                <h3>Enterprise</h3>
+                <div class="pricing-amount"><span class="currency">₹</span>Custom</div>
+                <ul class="pricing-features">
+                    <li>Everything in Professional</li>
+                    <li>Real-time alerts</li>
+                    <li>Custom integrations</li>
+                    <li>Dedicated account manager</li>
+                    <li>Training & onboarding</li>
+                    <li>24/7 support</li>
+                </ul>
+                <button class="pricing-button">Contact Sales</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS SECTION -->
+    <section class="testimonials">
+        <h2>What Our Clients Say</h2>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="testimonial-stars">★★★★★</div>
+                <p class="testimonial-text">"The audit revealed issues we didn't even know existed. We implemented the recommendations and saw a 45% increase in conversions within 3 months."</p>
+                <div class="testimonial-author">Priya Sharma</div>
+                <div class="testimonial-role">CEO, TechStartup India</div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-stars">★★★★★</div>
+                <p class="testimonial-text">"Incredibly detailed and easy to understand. The team even helped us implement the changes. Highly recommended for any business serious about online growth."</p>
+                <div class="testimonial-author">Rajesh Kumar</div>
+                <div class="testimonial-role">Marketing Director, E-commerce Co.</div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-stars">★★★★★</div>
+                <p class="testimonial-text">"For just ₹1, this audit was insanely valuable. We've been using their recommendations for 6 months and our organic traffic has doubled."</p>
+                <div class="testimonial-author">Neha Kapoor</div>
+                <div class="testimonial-role">Founder, Digital Marketing Agency</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="cta-section">
+        <h2>Ready to Transform Your Website?</h2>
+        <p>Join hundreds of businesses that have already improved their online presence. Get your free audit today and start seeing results.</p>
+        <button class="cta-button" onclick="document.querySelector('.form-box').scrollIntoView({behavior: 'smooth'})">Get Free Audit Now</button>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>AuditPro</h3>
+                <p style="font-size: 0.9rem; color: #d1d5db; line-height: 1.6;">Your partner in digital excellence. We help businesses grow through better websites.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Product</h3>
+                <ul>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                    <li><a href="#">Security</a></li>
+                    <li><a href="#">Integrations</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Company</h3>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Legal</h3>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Cookie Policy</a></li>
+                    <li><a href="#">Disclaimer</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 AuditPro. All rights reserved. | Made with ❤️ in India</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyQMBUjW2efgCcQTGW_sUnlREHHD7kIg85VHb-rmBKLxu-9yAiQa_tN6l2FhA3MjCZTPw/exec';
+
+        const form = document.getElementById('auditForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const successMessage = document.getElementById('successMessage');
+        const errorMessage = document.getElementById('errorMessage');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            // Hide previous messages
+            successMessage.style.display = 'none';
+            errorMessage.style.display = 'none';
+
+            // Get form values
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+
+            // Validate
+            if (!name || !email || !phone) {
+                errorMessage.textContent = '✗ Please fill in all fields.';
+                errorMessage.style.display = 'block';
+                return;
+            }
+
+            // Show loading state
+            submitBtn.disabled = true;
+            submitBtn.classList.add('loading');
+            submitBtn.textContent = 'Submitting...';
+
+            try {
+                // Build URL with query params
+                const url = SCRIPT_URL + '?' + new URLSearchParams({
+                    name: name,
+                    email: email,
+                    phone: phone
+                });
+
+                // Fetch with GET and no-cors mode
+                await fetch(url, {
+                    method: 'GET',
+                    mode: 'no-cors'
+                });
+
+                // Show success (response is opaque, so we assume success if no error is thrown)
+                showSuccess();
+
+            } catch (error) {
+                console.error('Error:', error);
+                showError();
+            } finally {
+                // Reset button
+                submitBtn.disabled = false;
+                submitBtn.classList.remove('loading');
+                submitBtn.textContent = 'Get Free Audit';
+            }
+        });
+
+        function showSuccess() {
+            successMessage.style.display = 'block';
+            errorMessage.style.display = 'none';
+            form.reset();
+            
+            // Scroll to message
+            successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function showError() {
+            errorMessage.textContent = '✗ Something went wrong. Please try again.';
+            errorMessage.style.display = 'block';
+            successMessage.style.display = 'none';
+        }
+    </script>
+</body>
+</html>
